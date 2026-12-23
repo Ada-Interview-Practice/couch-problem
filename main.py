@@ -13,6 +13,40 @@ class Couch:
 # (Make sure not to accidentally indent) #
 ##########################################
 
+class SleeperSofa(Couch):
+    def __init__(self, length, width):
+        super().__init__(length, width)
+        self.folded_out = False
+        self.sheets = None
+
+    def convert(self): 
+        if self.folded_out == False:
+            self.folded_out = True
+            self.width = self.width * 2
+        else:
+            self.folded_out = False
+            self. width = self.width // 2
+
+    def put_on_sheets (self,sheets):
+        if self. folded_out == True and self.sheets is None:
+            self.sheets = sheets
+
+    def remove_sheets(self):
+        self.sheets = None
+
+class Sheets:
+    def __init__(self, material="cotton"):
+        self.material = material 
+
+
+# need to make a sheet class, material is cotton inless im told so,ething else. sheets only go on if the sofa foled out and nothing on it yet. 
+# remove just sets back to non, 
+
+# setup shees class with material
+    #put on sheets only if folded out and empty 
+    #remocce sheets dets it back to none
+
+
 
 ########## WAVE 1 ##########
 # Checking the behavior for creating an instance of SleeperSofa
@@ -39,6 +73,9 @@ assert my_sofa.folded_out == False
 assert my_sofa.length == 84
 assert my_sofa.width == 40
 print("Wave 2 passed!")
+
+# if it folded in, fold it out and its double the width
+# otherwise, fold it in, hald of the width
 
 
 ########## WAVE 3 ##########
